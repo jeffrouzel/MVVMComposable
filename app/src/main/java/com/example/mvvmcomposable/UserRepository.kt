@@ -10,7 +10,14 @@ interface UserRepository {
 }
 
 class UserRepositoryImpl : UserRepository {
-    private val _users = arrayListOf<User>()
+    private val _users = arrayListOf(
+        User("John Doe 1", "johndoe1@email.com"),
+        User("John Doe 2", "johndoe2@email.com"),
+        User("John Doe 3", "johndoe3@email.com"),
+        User("Jane Doe 1", "lucydoe1@email.com"),
+        User("Jane Doe 2", "lucydoe2@email.com"),
+        User("Jane Doe 3", "lucydoe3@email.com"),
+    )
 
     override fun findUserOrNull(name: String): User? {
         return _users.firstOrNull { it.name == name }
