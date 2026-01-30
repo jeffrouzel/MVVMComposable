@@ -1,5 +1,11 @@
 package com.example.mvvmcomposable
 
+import com.example.mvvmcomposable.api_data.Post
+import com.example.mvvmcomposable.api_data.RetrofitClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
 data class User(val name: String, val email: String)
 
 
@@ -7,6 +13,7 @@ interface UserRepository {
     fun findUserOrNull(name: String): User?
     fun addUsers(user: List<User>)
     fun getUsers(): List<User>
+    fun getPosts(onSuccess: (List<Post>) -> Unit, onError: (String) -> Unit)
 }
 
 class UserRepositoryImpl : UserRepository {
@@ -29,5 +36,30 @@ class UserRepositoryImpl : UserRepository {
 
     override fun getUsers(): List<User> {
         return _users
+    }
+
+    override fun getPosts(onSuccess: (List<Post>) -> Unit, onError: (String) -> Unit) {
+        RetrofitClient.apiService.getPost()
+            .enqueue(object : Callback<List<Post>> {
+                override fun onResponse(
+                    call: Call<List<Post>>,
+                    response: Response<List<Post>>
+                ) {
+                    if (response.isSuccessful) {
+                        val posts = response.body()
+                        if (posts != null) {
+                            onSuccess(posts)
+                        } else {
+                            onError("No posts found")
+                        }
+                    } else {
+                        onError("Error: ${response.code()}")
+                    }
+                }
+
+                override fun onFailure(call: Call<List<Post>>, t: Throwable) {
+                    onError("Error: ${t.message}")
+                }
+            })
     }
 }

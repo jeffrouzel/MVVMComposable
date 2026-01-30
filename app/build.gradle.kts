@@ -60,4 +60,12 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     debugImplementation(libs.androidx.ui.tooling)
+
+    // Retrofit
+    implementation(libs.squareup.retrofit2.retrofit)
+    implementation(libs.squareup.retrofit2.converter.gson)
+    // OkHttp
+    implementation(libs.squareup.okhttp3.logging.interceptor)
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.android)
 }

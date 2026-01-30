@@ -16,13 +16,24 @@ class HomeViewModel (
     val uiState: StateFlow<HomeUiState> = _uiState
 
     init{
-        loadUsers()
+        loadPosts()
     }
 
-    private fun loadUsers(){
-        viewModelScope.launch{
-            val users = repository.getUsers()
-            _uiState.value = HomeUiState.Success(users)
-        }
+//    private fun loadUsers(){
+//        viewModelScope.launch{
+//            val users = repository.getUsers()
+//            _uiState.value = HomeUiState.Success(users)
+//        }
+//    }
+    private fun loadPosts(){
+        repository.getPosts(
+            onSuccess = { posts ->
+                _uiState.value = HomeUiState.Success(posts)
+            },
+            onError = { errorMessage ->
+                _uiState.value = HomeUiState.Error(errorMessage)
+            }
+        )
     }
+
 }
